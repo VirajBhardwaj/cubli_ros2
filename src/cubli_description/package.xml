@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>cubli_description</name>
+  <version>0.1.0</version>
+  <description>Cubli shape: URDF for RViz, MuJoCo XML for physics. Printed parts by remrc, thingiverse.com/thing:6695891, CC BY-SA.</description>
+  <maintainer email="you@example.com">Viraj</maintainer>
+  <license>CC-BY-SA-4.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

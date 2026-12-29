@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>cubli_sim</name>
+  <version>0.1.0</version>
+  <description>The pretend world: MuJoCo physics with ROS2 topics that look like the real IMU and motors.</description>
+  <maintainer email="you@example.com">Viraj</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>cubli_description</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
