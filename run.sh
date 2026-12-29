@@ -8,7 +8,7 @@ if [ -n "$(docker ps -q -f name='^cubli$')" ]; then
   exec docker exec -it cubli bash
 fi
 
-docker build -t cubli-jazzy --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" docker
+docker build -t cubli-humble --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" docker
 
 # Let windows from the container (RViz) open on your screen.
 if command -v xhost >/dev/null; then xhost +local: >/dev/null
@@ -25,4 +25,4 @@ exec docker run -it --rm --name cubli --network host --ipc host \
   -e DISPLAY -e QT_QPA_PLATFORM=xcb -e ROS_DOMAIN_ID=42 \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
   -v "$PWD":/home/dev/cubli_ros2 \
-  "${GPU[@]}" cubli-jazzy bash
+  "${GPU[@]}" cubli-humble bash
