@@ -18,17 +18,39 @@ K_WHEEL = 0.0     # duty per rad/s of wheel speed: stops the wheel from running 
 class EdgeBalancer(Node):
     def __init__(self):
         super().__init__('edge_balancer')
+        self.tilt = 0.0
+        self.tilt_rate = 0.0
+        self.wheel_speed = 0.0
+
+        self.sub_tilt = self.create_subscription(Float64, '/cubli/tilt',self.on_tilt, 10)
+        self.sub_tilt_rate = self.create_subscription(Float64, '/cubli/tilt_rate', self.on_tilt_rate, 10)
+        self.sub_joint_states = self.create_subscription(JointState, '/joint_states', self.on_joint_states, 10)
+        self.pub_motor_z = self.create_publisher(Float64, '/cubli/motor_z/cmd', 10)
+
+        self.timer = self.create_timer(0.005, self.control)  # 200 Hz
+        
+
         # TODO 1: parameters K_TILT, K_RATE, K_WHEEL with self.declare_parameter
         # TODO 2: subscribe to tilt, tilt_rate and /joint_states, and store the newest values
         # TODO 3: publisher for motor_z
         # TODO 4: timer at 200 Hz that calls self.control
+
+    def on_tilt(self, msg):
+        self.tilt = msg.data
+
+    def on_tilt_rate(self, msg):
+        self.tilt_rate = msg.data
+
+    def on_joint_states(self, msg):
+        idx = msg.name.index('wheel_z_spin')
+        self.wheel_speed = msg.velocity[idx]
 
     def control(self):
         # TODO 5: duty = K_TILT * tilt + K_RATE * rate + K_WHEEL * wheel_speed
         # TODO 6: clip duty to -1..1
         # TODO 7: if the cube has fallen (tilt beyond about 20 deg), send 0 and stop trying
         # TODO 8: publish duty
-        pass
+        self.get_logger().info(f'tilt {self.tilt:.3f}  rate {self.tilt_rate:.3f}  wheel {self.wheel_speed:.1f}', throttle_duration_sec=0.5)
 
 
 def main():
