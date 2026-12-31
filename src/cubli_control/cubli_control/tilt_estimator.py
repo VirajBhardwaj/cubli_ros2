@@ -28,6 +28,11 @@ class TiltEstimator(Node):
         self.pub_tilt_rate = self.create_publisher(Float64, '/cubli/tilt_rate', 10)
         self.tilt = 0.0
 
+        # Gyro bias: the small wrong rate the gyro shows even when the cube is still.
+        self.bias = 0.0       # the average error, subtracted from every reading
+        self.bias_sum = 0.0   # total of the readings so far
+        self.count = 0        # how many readings are in that total
+
 
     def on_imu(self, msg):
         a = msg.linear_acceleration
@@ -39,8 +44,17 @@ class TiltEstimator(Node):
         
         accel_tilt = np.pi/4 - np.arctan2(accel[1], accel[0])
         rate = gyro[2]
+
+        # The first 400 readings (2 s at 200 Hz) come while the cube is held still, so the
+        # true rate is 0 and whatever the gyro shows is its error. Average them.
+        if self.count < 400:
+            self.bias_sum += rate                    # add this reading to the total
+            self.count += 1
+            self.bias = self.bias_sum / self.count   # average = total / how many
+
+        rate = rate - self.bias   # remove the error before the rate is used below
         
-        dt = 0.02  # 50 Hz
+        dt = 0.005  # 200 Hz: seconds between two IMU readings
         self.tilt = 0.98 * (self.tilt + rate * dt) + 0.02 * accel_tilt
         self.get_logger().info(f'filtered tilt {self.tilt:.3f}', throttle_duration_sec=0.5)
         self.pub_tilt.publish(Float64(data=self.tilt))

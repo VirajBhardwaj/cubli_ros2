@@ -15,5 +15,6 @@ setup(
         'motor_test = cubli_control.motor_test:main',
         'tilt_estimator = cubli_control.tilt_estimator:main',
         'edge_balancer = cubli_control.edge_balancer:main',
-    ]},
+        'corner_tilt_estimator = cubli_control.corner_tilt_estimator:main',
+        ]},
 )

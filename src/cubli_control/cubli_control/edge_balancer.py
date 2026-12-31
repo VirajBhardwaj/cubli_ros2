@@ -29,7 +29,6 @@ class EdgeBalancer(Node):
 
         self.timer = self.create_timer(0.005, self.control)  # 200 Hz
         
-        
     def on_tilt(self, msg):
         self.tilt = msg.data
 
@@ -53,7 +52,6 @@ class EdgeBalancer(Node):
         self.pub_motor_z.publish(msg)
 
         self.get_logger().info(f'tilt {self.tilt:.3f}  rate {self.tilt_rate:.3f}  wheel {self.wheel_speed:.1f}  duty {duty:.3f}', throttle_duration_sec=0.5)
-
 
 def main():
     rclpy.init()
